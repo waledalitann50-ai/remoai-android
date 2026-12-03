@@ -24,11 +24,41 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Download the app icon
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          curl -fsSL "https://base44.app/api/apps/6b11b47799fc0fb19789a99e/files/mp/public/6b11b47799fc0fb19789a99e/0c34b0526e240a475599243cf6941db8_57590.jpg" -o assets/icon-source
+          if command -v convert >/dev/null 2>&1; then
+            convert assets/icon-source -resize 1024x1024 -background "#0E1015" -gravity center -extent 1024x1024 assets/icon.png
+          else
+            cp assets/icon-source assets/icon.png
+          fi
+
       - name: Install dependencies
         run: npm install
 
       - name: Add the Android platform
         run: npx cap add android
+
+      - name: Generate the launcher icons
+        id: icons
+        continue-on-error: true
+        run: npx --yes @capacitor/assets generate --android --iconBackgroundColor "#0E1015" --iconBackgroundColorDark "#0E1015"
+
+      - name: Apply the launcher icon (fallback)
+        if: steps.icons.outcome != 'success'
+        continue-on-error: true
+        run: |
+          command -v convert >/dev/null || exit 0
+          [ -f assets/icon.png ] || exit 0
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            density="${pair%%:*}"; size="${pair##*:}"
+            dir="android/app/src/main/res/mipmap-$density"
+            mkdir -p "$dir"
+            convert assets/icon.png -resize "${size}x${size}" "$dir/ic_launcher.png"
+            cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+          done
 
       - name: Sync the app
         run: npx cap sync android
