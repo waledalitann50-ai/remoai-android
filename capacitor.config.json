@@ -1,0 +1,13 @@
+{
+  "appId": "com.remo.remoai",
+  "appName": "Remoai",
+  "webDir": "www",
+  "server": {
+    "url": "https://remoai.base44.app/",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#6D4AFF"
+  }
+}

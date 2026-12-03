@@ -1,0 +1,17 @@
+{
+  "name": "remoai",
+  "version": "1.0.1",
+  "private": true,
+  "description": "REMO — تطبيق واحد للمحادثة والتحليل والكتابة وإنشاء الصور والفيديو، مع أدوات عمل متكاملة بالعربية والإنجليزية.",
+  "scripts": {
+    "sync": "cap sync android",
+    "apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
